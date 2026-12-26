@@ -1,0 +1,1 @@
+Before doing anything in this repository, read and follow `AI_RULES.md` in the repository root. It defines file ownership, the locked technology (legacy OpenGL + GLFW, C++17), coordinates, the Zone interface and coding rules for this team project.
