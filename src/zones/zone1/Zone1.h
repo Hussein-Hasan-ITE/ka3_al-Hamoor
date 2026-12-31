@@ -1,14 +1,17 @@
-// OWNER: P2. Everything for this zone lives in src/zones/zone1/.
-// Rename the class and files once the team picks the zone (e.g. ControlRoom).
+// OWNER: P2 (zone1)
+// AI-ASSISTED: yes - Claude. Review pending: Baraa.
 #pragma once
-
 #include "core/Zone.h"
+#include "zones/zone1/PineappleHouse.h"
+#include "zones/zone1/RockHouse.h"
+#include "zones/zone1/StoneHeadHouse.h"
+#include "zones/zone1/StonePath.h"
 
 class Zone1 : public Zone {
 public:
-    using Zone::Zone;   // keep the Zone(origin) constructor
+    using Zone::Zone;
 
-    const char* name() const override { return "Zone 1"; }
+    const char* name() const override { return "Bikini Bottom houses"; }
     void init() override;
     void update(float dt, const Input& in, bool playerInside) override;
     void drawOpaque() override;
@@ -17,6 +20,8 @@ public:
     void onInteract(const glm::vec3& localPos) override;
 
 private:
-    unsigned int markerList_ = 0;   // display list, built once in init()
-    float spin_ = 0.0f;             // animation state lives in members, not in draw()
+    zone1::PineappleHouse pineapple_;
+    zone1::RockHouse rock_;
+    zone1::StoneHeadHouse head_;
+    zone1::StonePath path_;
 };
