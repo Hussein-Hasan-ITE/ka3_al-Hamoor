@@ -1,14 +1,14 @@
-// OWNER: P4. Everything for this zone lives in src/zones/zone3/.
-// Rename the class and files once the team picks the zone (e.g. ControlRoom).
 #pragma once
 
+#include "core/GL.h"
 #include "core/Zone.h"
+#include <vector>
 
 class Zone3 : public Zone {
 public:
-    using Zone::Zone;   // keep the Zone(origin) constructor
+    explicit Zone3(const glm::vec3& origin) : Zone(origin) {}
 
-    const char* name() const override { return "Zone 3"; }
+    const char* name() const override { return "Fantasy Town (Water Rides)"; }
     void init() override;
     void update(float dt, const Input& in, bool playerInside) override;
     void drawOpaque() override;
@@ -17,6 +17,26 @@ public:
     void onInteract(const glm::vec3& localPos) override;
 
 private:
-    unsigned int markerList_ = 0;   // display list, built once in init()
-    float spin_ = 0.0f;             // animation state lives in members, not in draw()
+    void createProceduralTextures();
+    void destroyProceduralTextures();
+    void buildStaticDisplayList();
+    void applyZoneLighting() const;
+    void setMaterial(const float ambient[4], const float diffuse[4],
+                     const float specular[4], float shininess) const;
+    void drawCoralCluster(float x, float y, float z, float scale, int seed) const;
+    void drawCarouselRide() const;
+    void drawPendulumRide() const;
+    void drawKelpForest() const;
+    void drawFerrisWheel() const;
+
+    float timeSec_ = 0.0f;
+    float pulseBoost_ = 0.0f;
+    GLuint staticList_ = 0;
+    bool staticListReady_ = false;
+
+    GLuint sandTex_ = 0;
+    GLuint pathTex_ = 0;
+    GLuint coralTex_ = 0;
+    GLuint woodTex_ = 0;
+    GLuint slideTex_ = 0;
 };
